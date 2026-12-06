@@ -1,0 +1,9 @@
+# Revised Results passages
+
+Even when all repairs can start in parallel, mean cumulative service deficit ranges from 20.16 to 42.93 h across populated tracts (Fig. 3C). Tracts depend on different substations and paths to Core sources. The disparity therefore exists before the model imposes travel, crew queues, or any dispatch priority.
+
+The four network priorities have higher overall deficits than Impact-first at reference resources (Fig. 4C). Figures 4G and 4H address a different question: how much source access does the model gain from alternative functional paths during scheduled repairs? The difference between the two curves in G gives the gain in H for the same rule and time. This is a joint probability of station functionality and source connection, not a measure of delivered electricity or cumulative service deficit.
+
+Relative to Impact-first, Vulnerability-first reduces mean Q4 deficit by 2.73 h at the lowest crew level, 0.71 h at the reference level, and 0.02 h at the highest level (Fig. 5C). With longer repairs, the reduction in Q4 deficit increases from 0.53 to 1.06 h over the tested range (Fig. 5D). At reference resources Q1 deficit rises by 2.16 h, so the Q4–Q1 gap moves from −2.60 to −5.47 h. The reduction in Q4 deficit does not narrow the gap (Fig. 5E, F). Overall deficit rises by 0.66 h (Fig. 5A, B), and the mean deficit across hospital-linked tracts rises by 0.88 h (Fig. 5G, H), at that reference setting.
+
+Population-weighted regional deficit is 2.11 h lower under Impact-first than under Degree-first. The map shows where the two rules differ: Impact-first reduces mean deficit in 1,352 populated tracts and raises it in 947 (Fig. 6A). Tract differences range from −19.56 to +24.26 h. The proportion of tracts with lower deficit under Impact-first is 58.0% in Q1, 62.4% in Q2, 52.3% in Q3 and 62.7% in Q4 (Fig. 6B). These are equal-tract shares, not population shares or measurements of the time when power returns.
