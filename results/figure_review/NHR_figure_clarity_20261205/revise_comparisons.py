@@ -167,8 +167,9 @@ def draw_matrix(result):
     return vector(f, groups=True)
 
 
-def draw_resource(values):
-    f = figure(218)
+def draw_resource(values, ga=None):
+    height = 225 if ga is not None else 218
+    f = figure(height)
     rows = [(METRICS[0], 'Overall deficit', 'Mean deficit (h)'), *PANELS]
     deficits = values.loc[values.index.get_level_values('metric').isin([METRICS[i] for i in (0, 1, 3)])]
     for j, (xlabel, cases, xs) in enumerate(SWEEPS):
@@ -190,6 +191,10 @@ def draw_resource(values):
                 a.axhline(0, color='#7f8c90', ls='--', lw=.65)
             for k, color, style, marker in RULES:
                 a.plot(xs, wide.loc[cases,k], color=color, ls=style, marker=marker, lw=.9, ms=3.3)
+            if ga is not None:
+                assert 1 in xs and low-pad < ga[metric] < high+pad
+                a.plot([1], [ga[metric]], marker='d', markersize=5.4, markerfacecolor='none',
+                       markeredgecolor='#24565f', markeredgewidth=1.1, linestyle='none', zorder=6)
             a.set_title(f'{chr(65 + 2*i + j)}  {heading}', fontsize=9.5, fontweight='bold', pad=5)
     groups = [(48, 'Network priorities', RULES[:4], 2), (128, 'Community priorities', RULES[4:7], 2),
               (171, 'Baseline', RULES[7:], 1)]
@@ -197,9 +202,15 @@ def draw_resource(values):
         put(f, x, 195, label, 8.5, True)
         handles = [Line2D([], [], color=c, ls=s, marker=m, lw=.9, ms=3.3, label=NAMES[k])
                    for k, c, s, m in rules]
-        f.legend(handles=handles, loc='upper center', bbox_to_anchor=(x/WIDTH, 1-202/218),
+        f.legend(handles=handles, loc='upper center', bbox_to_anchor=(x/WIDTH, 1-202/height),
                  ncol=cols, frameon=False, borderaxespad=0, borderpad=0, handlelength=1.55,
                  handletextpad=.45, columnspacing=.85, fontsize=7.6, labelspacing=.31)
+    if ga is not None:
+        handle = Line2D([], [], marker='d', markersize=5.4, markerfacecolor='none',
+                        markeredgecolor='#24565f', markeredgewidth=1.1, linestyle='none')
+        f.legend(handles=[handle], labels=['Selected GA (reference setting only)'], loc='upper center',
+                 bbox_to_anchor=(.5, 1-215/height), frameon=False, borderaxespad=0, borderpad=0,
+                 handlelength=1.55, handletextpad=.45, fontsize=7.6)
     return vector(f, groups=True)
 
 
