@@ -54,14 +54,10 @@ def frozen_csv(archive, manifest, name, **kwargs):
     return pd.read_csv(BytesIO(checked_bytes(archive / name, manifest['Data/' + name]['sha256'])), **kwargs)
 
 
-def all_tract_pairs(archive, manifest, formal, membership, main):
+def archived_tract_deltas(archive, manifest, formal, main):
     t = frozen_csv(archive, manifest, 'tract_metrics.csv', dtype={'tract_id': str})
     t = t.set_index('tract_id', verify_integrity=True)
     t = t.loc[t.Population.gt(0)].copy()
-    c = pd.read_csv(membership, dtype={'tract_id': str}).query("model == 'P2_K3'")
-    c = c.set_index('tract_id', verify_integrity=True)
-    assert set(t.index) == set(c.index) and t.community_id.equals(c.class_id.reindex(t.index))
-
     a = formal / 'Formal_Results/TRACT_PAIRED_EFFECTS.parquet'
     v = formal / 'Equity_Amendment/VULNERABILITY_TRACT_EFFECTS.parquet'
     hashes = (json.loads(a.with_name('FORMAL_RESULTS_INDEX.json').read_text())['sha256']['tract'],
@@ -82,6 +78,14 @@ def all_tract_pairs(archive, manifest, formal, membership, main):
     regional = main.groupby('strategy_id')[METRICS[0]].mean()
     np.testing.assert_allclose(np.average(wide, weights=t.Population, axis=0),
                                regional.loc[IDS] - regional['hospital-first'], atol=1e-8, rtol=0)
+    return t, wide
+
+
+def all_tract_pairs(archive, manifest, formal, membership, main):
+    t, wide = archived_tract_deltas(archive, manifest, formal, main)
+    c = pd.read_csv(membership, dtype={'tract_id': str}).query("model == 'P2_K3'")
+    c = c.set_index('tract_id', verify_integrity=True)
+    assert set(t.index) == set(c.index) and t.community_id.equals(c.class_id.reindex(t.index))
 
     pairs = list(combinations(IDS, 2))
     signed = np.column_stack([wide[x] - wide[y] for x, y in pairs])
