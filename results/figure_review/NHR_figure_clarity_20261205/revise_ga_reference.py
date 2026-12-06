@@ -102,6 +102,37 @@ def draw_components(q):
     return vector(f, groups=True)
 
 
+def append_spatial_panel(book, source, panel, obsolete_label):
+    with fitz.open() as map_only, fitz.open() as combined:
+        map_only.insert_pdf(source, from_page=5, to_page=5)
+        p = map_only[0]
+        # The cut falls below the map sign labels but above the former B heading.
+        keep = fitz.Rect(0, 0, p.rect.width, 112*MM)
+        p.add_redact_annot(fitz.Rect(0, keep.y1, p.rect.width, p.rect.height), fill=False, cross_out=False)
+        p.apply_redactions(images=0, graphics=2, text=0)
+        assert obsolete_label not in p.get_text()
+        p.set_cropbox(keep)
+        f = combined.new_page(width=keep.width, height=keep.height + panel[0].rect.height)
+        f.show_pdf_page(keep, map_only, 0)
+        f.show_pdf_page(fitz.Rect(0, keep.y1, f.rect.width, f.rect.height), panel, 0)
+        book.insert_pdf(combined)
+    return keep
+
+
+def check_spatial_map(old, final, keep):
+    # Verify the underlying map images separately from subpixel PDF rendering changes.
+    original_images, placed_images = ([i for i in d[5].get_image_info(hashes=True) if i['bbox'][3] < keep.y1]
+                                      for d in (old, final))
+    assert len(original_images) == len(placed_images) == 2
+    for original, placed in zip(original_images, placed_images):
+        assert original['digest'] == placed['digest']
+        np.testing.assert_allclose(original['bbox'], placed['bbox'], atol=.001, rtol=0)
+    a, z = (d[5].get_pixmap(dpi=144, clip=keep) for d in (old, final))
+    assert (a.width, a.height) == (z.width, z.height)
+    x, y = (np.frombuffer(pix.samples, np.uint8).astype(np.int16) for pix in (a, z))
+    assert np.abs(x-y).max() <= 6 and np.abs(x-y).mean() < .1
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     for name in ['baseline', 'archive', 'formal', 'sources', 'independent', 'out']:
@@ -127,20 +158,7 @@ def main():
          fitz.open(stream=raw, filetype='pdf') as old, fitz.open() as new:
         new.insert_pdf(old, from_page=0, to_page=3)
         new.insert_pdf(r)
-        new.insert_pdf(old, from_page=5, to_page=5)
-        p = new[5]
-        # The cut falls below the map sign labels but above the former B heading.
-        keep = fitz.Rect(0, 0, p.rect.width, 112*MM)
-        p.add_redact_annot(fitz.Rect(0, keep.y1, p.rect.width, p.rect.height), fill=False, cross_out=False)
-        p.apply_redactions(images=0, graphics=2, text=0)
-        assert 'ties occur' not in p.get_text()
-        p.set_cropbox(keep)
-        with fitz.open() as spatial:
-            f = spatial.new_page(width=keep.width, height=keep.height + b[0].rect.height)
-            f.show_pdf_page(keep, new, 5)
-            f.show_pdf_page(fitz.Rect(0, keep.y1, f.rect.width, f.rect.height), b, 0)
-            new.delete_page(5)
-            new.insert_pdf(spatial)
+        keep = append_spatial_panel(new, old, b, 'ties occur')
         new.insert_pdf(old, from_page=6, to_page=len(old)-1)
         new.set_metadata(old.metadata)
         new.set_toc(old.get_toc())
@@ -149,16 +167,7 @@ def main():
             assert len(final) == len(old) == 14 and final.get_toc() == old.get_toc()
             for i in [*range(4),*range(6,14)]:
                 assert old[i].get_pixmap(dpi=144).samples == final[i].get_pixmap(dpi=144).samples, i
-            # Verify the underlying map images separately from subpixel PDF rendering changes.
-            original_images, placed_images = (d[5].get_image_info(hashes=True) for d in (old, final))
-            assert len(original_images) == len(placed_images) == 2
-            for original, placed in zip(original_images, placed_images):
-                assert original['digest'] == placed['digest']
-                np.testing.assert_allclose(original['bbox'], placed['bbox'], atol=.001, rtol=0)
-            a, z = (d[5].get_pixmap(dpi=144, clip=keep) for d in (old, final))
-            assert (a.width, a.height) == (z.width, z.height)
-            x, y = (np.frombuffer(pix.samples, np.uint8).astype(np.int16) for pix in (a, z))
-            assert np.abs(x-y).max() <= 6 and np.abs(x-y).mean() < .1
+            check_spatial_map(old, final, keep)
             s = final[5].get_text()
             assert 'social-vulnerability quartile' in s and 'ties occur' not in s and 'recovery type' not in s.lower()
             assert 'reference setting only' in final[4].get_text()
