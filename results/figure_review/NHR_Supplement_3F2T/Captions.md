@@ -1,0 +1,9 @@
+# Supplementary figure captions
+
+**Fig. S1. Tract–substation assignment and agreement with utility records.** (A) Utility territories used for tract assignment. (B) Agreement with public Southern California Edison (SCE) candidate records for 337 comparable tracts. Agreement identifies plausible substations, not verified feeder connections or load shares. LADWP = Los Angeles Department of Water and Power.
+
+**Fig. S2. Local effects of assumed substation capacity limits.** (A) Of 676 SCE tracts linked to substations with capacity data, 25 were affected by the Olinda limit. (B) Planning load as a percentage of capacity at 19 substations. Only Olinda exceeded 100%. Modeled station availability was capped at the capacity-to-load ratio where it was below one. This is a sensitivity test, not a power-flow calculation. (C) Population-weighted deficits with and without the cap for all 676 tracts and the nested subset of 25. Markers and whiskers show mean increases and empirical 5th–95th percentiles over 1,000 matched simulations.
+
+**Fig. S3. Distributional effects of prioritizing socially vulnerable tracts.** (A) Mean paired differences at reference crew availability. Negative values indicate lower values under Vulnerability-first than under the named reference. Regional and quartile deficits are population weighted. Q4−Q1 compares the most and least vulnerable quartiles; a decrease need not imply less inequality. Gini changes are unitless. Hospital-linked tracts receive equal weight and may belong to any quartile. (B, C) Q4 and hospital-linked differences at fixed repair durations. Whiskers show 95% bootstrap confidence intervals for paired means, often smaller than the markers. Only means are available for the hospital-linked comparison with Degree-first.
+
+Figures S2 and S3 use the 2%-in-50-year ground-motion scenario, a 480 h window and 1,000 matched simulations. Service deficit is the time integral of one minus modeled service availability.
