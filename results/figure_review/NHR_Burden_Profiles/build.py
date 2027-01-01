@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REVIEW = ROOT / 'output/pdf/NHR_Review'
 SOURCE = REVIEW / 'NHR_Main_Figures_GA_Crew.pdf'
-DEST = REVIEW / 'NHR_Main_Figures_Burden_Profiles.pdf'
+DEST = REVIEW / 'NHR_Main_Figures_Q4_Legends.pdf'
 MM = 72 / 25.4
 INK, MUTED, LINE = '#202b32', '#235976', '#acbfc8'
 EIGHT = ['centrality-first', 'degree-first', 'betweenness-first', 'closeness-first',
@@ -181,26 +181,32 @@ def figure4(page, coverage):
     v.text(87, 4.8, 'Deficit range across seven priority rules and the selected GA sequence at 1.0\u00d7 crew availability',
            9.65, True, width=167)
     v.text(136, 96.9, 'Additional deficit (five-strategy mean)', 8.6, True, width=65)
-    v.text(87, 154, 'D  Share of high-deficit tracts in the highest vulnerability quartile (Q4)',
+    # Use the same keys as the four existing matrix cells, in row order.
+    cells = sorted((item for item in page.get_drawings() if item['type'] == 'f'
+                    and 107 < item['rect'].y0/MM < 124 and item['rect'].width/MM > 30),
+                   key=lambda item: (item['rect'].y0, item['rect'].x0))
+    colors = ['#%02x%02x%02x' % tuple(round(c*255) for c in cell['fill']) for cell in cells]
+    assert colors == ['#214c69', '#82bece', '#e39b57', '#e6e9eb']
+    keys = ['Both in top 25%', 'Unconstrained only', 'Additional only', 'Neither']
+    for i, (color, key) in enumerate(zip(colors, keys)):
+        x, y = 6+38*(i%2), 145.7+4.25*(i//2)
+        v.rect(x, y, 3.25, 2.16, color)
+        v.text(x+4.7, y-.06, key, 7.75, align='left', width=25)
+    v.text(87, 155.8, 'D  Share of high-deficit tracts in the highest vulnerability quartile (Q4)',
            9.6, True, width=166)
-    v.text(38.5, 160.7, 'Top 25% by total deficit', 8.5, True)
+    v.text(38.5, 161, 'Top 25% by total deficit', 8.5, True)
     v.text(10.7, 215.94, 'Q4 and high total deficit', 7.75, align='left', width=32)
     v.text(10.7, 220.18, 'High total deficit only', 7.75, align='left', width=32)
     v.text(76.8, 170.5, 'Top 25% by deficit', 8.1, True, align='left')
     v.text(115.3, 170.5, 'Tracts', 8.1, True)
     v.text(134, 170.5, 'Q4 tracts', 8.1, True)
     v.text(156.4, 170.5, 'Q4 share', 8.1, True)
-    # The same proportion scale is used for every row, including the intersection.
     for i, (name, n, k) in enumerate(coverage):
         y = 181.55 + i*9.95
         v.text(76.8, y, name, 7.85, align='left', width=31.5)
         v.text(115.3, y, str(n), 8.2)
         v.text(134, y, str(k), 8.2)
-        # Existing blue scale from 0 to 40%, with the middle swatch at 20%.
-        assert 0 < k/n <= .2
-        rgb = np.rint(np.array([238,243,245]) + (k/n)/.2*np.array([-102,-50,-40]))
-        v.rect(156.4-12.5, y, 25, 9.65, '#%02x%02x%02x' % tuple(rgb.astype(int)))
-        v.text(156.4, y, f'{k/n:.1%}', 8.5, True)
+        v.text(156.4, y, f'{k/n:.1%}', 8.2)
     v.place()
 
 
@@ -212,16 +218,16 @@ def figure5(page, profiles):
     for x, color, label in [(91, light, 'Unconstrained'), (121.3, MUTED, 'Additional')]:
         v.rect(x, 161, 4, 2.6, color)
         v.text(x+5.4, 161, label, 7.9, align='left')
-    v.text(159.7, 159.1, 'Median range (h)', 7.6, True, width=22)
-    v.text(159.7, 162.8, '8 strategies', 7.7)
-    left, width = 103.5, 43.5
+    for i, label in enumerate(['Median within-tract', 'range across eight', 'strategies (h)']):
+        v.text(158.45, 157.2+3.35*i, label, 7.65, True, width=25.3)
+    left, width = 103.5, 41.5
     scale = width/50
     def x(value):
         return left + value*scale
     for tick in range(0, 51, 10):
         v.line(x(tick), 167, x(tick), 214, '#dde6ea')
         v.text(x(tick), 217.1, str(tick), 7.5)
-    v.line(149.1, 166.1, 170.5, 166.1)
+    v.line(146.2, 166.6, 170.7, 166.6)
     v.line(left, 214, x(50), 214, INK, .55)
     for i, (key, r) in enumerate(profiles.iterrows()):
         y = 174 + i*16
@@ -231,8 +237,8 @@ def figure5(page, profiles):
         v.rect(x(r.u), y, r.added*scale, 7.1, MUTED)
         v.text(x(r.u/2), y, f'{r.u:.2f}', 8.15, True)
         v.text(x(r.total)+.9, y, f'{r.added:.2f}', 8.05, True, MUTED, 'left', 149-x(r.total)-.9)
-        v.text(159.7, y, f'{r["median"]:.2f}', 8.6, True)
-    v.text(125, 222.4, 'Mean service deficit (h)', 8.1)
+        v.text(158.45, y, f'{r["median"]:.2f}', 8.6, True)
+    v.text(left+width/2, 222.4, 'Mean service deficit (h)', 8.1)
     v.place()
 
 
@@ -246,7 +252,7 @@ def verify(source, dest, coverage, profiles):
             if i < 3:
                 assert old[i].get_pixmap(dpi=144).samples == page.get_pixmap(dpi=144).samples
         # 4A/B, 4C data cells, all three map areas, 5A/B and the outline legend.
-        for i, box in [(3,(0,9,174,82)), (3,(0,92,74,148)), (3,(75,101,174,147)),
+        for i, box in [(3,(0,9,174,82)), (3,(0,92,74,144)), (3,(75,101,174,147)),
                        (3,(0,163,74,213)), (4,(0,0,174,147)), (4,(0,234,174,242))]:
             clip = fitz.Rect(*box)*MM
             assert new[i].get_pixmap(clip=clip,dpi=150).samples == old[i].get_pixmap(clip=clip,dpi=150).samples
@@ -254,7 +260,7 @@ def verify(source, dest, coverage, profiles):
         master, = old[4].get_images()
         assert new.xref_stream(img[0]) == np.frombuffer(old.xref_stream(master[0]), np.uint8).reshape(
             master[3],master[2],3)[:,:img[2]].tobytes()
-        for i, top in [(3,149), (4,149)]:
+        for i, top in [(3,141), (4,149)]:
             p = new[i]
             boxes = [(fitz.Rect(s['bbox']), s['text']) for b in p.get_text('dict',flags=0)['blocks']
                      for line in b['lines'] for s in line['spans'] if s['bbox'][1] > top*MM]
@@ -263,6 +269,10 @@ def verify(source, dest, coverage, profiles):
                 for other, label in boxes[:j]:
                     assert (box & other).get_area() < .02*min(box.get_area(),other.get_area()), (text,label)
         text4, text5 = new[3].get_text(), new[4].get_text()
+        assert text4.count('Neither') == 2 and 'Unconstrained only' in text4
+        assert not any(item['type']=='f' and item['rect'].x0/MM>140 and item['rect'].y0/MM>170
+                       for item in new[3].get_drawings())
+        assert 'Median range (h)' not in text5 and text5.count('Median within-tract') == 2
         assert '1.0\u00d7 crew availability' in text4 and '% of all' not in text4
         assert all(f'{k/n:.1%}' in text4 for _, n, k in coverage)
         assert all(f'{v:.2f}' in text5 for v in profiles[['u','added','median']].values.flat)
