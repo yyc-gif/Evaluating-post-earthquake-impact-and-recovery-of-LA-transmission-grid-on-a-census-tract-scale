@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REVIEW = ROOT / 'output/pdf/NHR_Review'
 SOURCE = REVIEW / 'NHR_Main_Figures_GA_Crew.pdf'
-DEST = REVIEW / 'NHR_Main_Figures_Q4_Legends.pdf'
+DEST = REVIEW / 'NHR_Main_Figures_Q4_Key.pdf'
 MM = 72 / 25.4
 INK, MUTED, LINE = '#202b32', '#235976', '#acbfc8'
 EIGHT = ['centrality-first', 'degree-first', 'betweenness-first', 'closeness-first',
@@ -165,6 +165,10 @@ def templates(source):
         layer.Width = split
         img = five.Contents[1]
         assert b'/fzImg0 Do' in img.read_bytes()
+        # The old shared outline key belongs to a separate form.
+        assert five.Contents[-1].read_bytes().strip() == b'q /fzFrm13 Do Q'
+        del five.Contents[-1]
+        del five.Resources.XObject['/fzFrm13']
         inst = pk.parse_content_stream(five)
         i, = [j for j, (args, op) in enumerate(inst) if str(op)=='Do' and str(args[0])=='/fzImg0']
         assert str(inst[i-1][1]) == 'cm'
@@ -210,8 +214,12 @@ def figure4(page, coverage):
     v.place()
 
 
-def figure5(page, profiles):
+def figure5(page, profiles, outlined):
     v = Layer(page)
+    key = f'Q4 tracts in the top 25% by total deficit (n={outlined})'
+    start = 43.5 - (7 + pdfmetrics.stringWidth(key, 'Regular', 8.15)/MM)/2
+    v.line(start, 234.5, start+5.4, 234.5, INK, .85)
+    v.text(start+7, 234.5, key, 8.15, align='left', width=74)
     v.text(90, 152.2, 'D  Recovery by community type in Q4',
            9.4, True, align='left', width=81)
     light = '#86bcc9'
@@ -251,9 +259,9 @@ def verify(source, dest, coverage, profiles):
             assert not list(page.annots())
             if i < 3:
                 assert old[i].get_pixmap(dpi=144).samples == page.get_pixmap(dpi=144).samples
-        # 4A/B, 4C data cells, all three map areas, 5A/B and the outline legend.
+        # 4A/B, 4C data cells, all three map areas and 5A/B.
         for i, box in [(3,(0,9,174,82)), (3,(0,92,74,144)), (3,(75,101,174,147)),
-                       (3,(0,163,74,213)), (4,(0,0,174,147)), (4,(0,234,174,242))]:
+                       (3,(0,163,74,213)), (4,(0,0,174,147))]:
             clip = fitz.Rect(*box)*MM
             assert new[i].get_pixmap(clip=clip,dpi=150).samples == old[i].get_pixmap(clip=clip,dpi=150).samples
         img, = new[4].get_images()
@@ -269,6 +277,7 @@ def verify(source, dest, coverage, profiles):
                 for other, label in boxes[:j]:
                     assert (box & other).get_area() < .02*min(box.get_area(),other.get_area()), (text,label)
         text4, text5 = new[3].get_text(), new[4].get_text()
+        assert '93 in C3' not in text5 and text5.count('Q4 tracts in the top 25% by total deficit (n=94)') == 1
         assert text4.count('Neither') == 2 and 'Unconstrained only' in text4
         assert not any(item['type']=='f' and item['rect'].x0/MM>140 and item['rect'].y0/MM>170
                        for item in new[3].get_drawings())
@@ -284,7 +293,7 @@ def build(source=SOURCE):
     coverage, profiles = evidence()
     with fitz.open(source) as original, templates(source) as revised, fitz.open() as out:
         figure4(revised[0], coverage)
-        figure5(revised[1], profiles)
+        figure5(revised[1], profiles, next(k for name, _, k in coverage if name == 'Total'))
         out.insert_pdf(original, from_page=0, to_page=2)
         out.insert_pdf(revised)
         out.set_metadata(original.metadata)
