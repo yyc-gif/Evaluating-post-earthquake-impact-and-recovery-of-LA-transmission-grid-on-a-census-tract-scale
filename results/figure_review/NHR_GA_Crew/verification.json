@@ -1,0 +1,119 @@
+{
+  "anchor_file_sha256": "9bfe2d96f44c17a7d31c1f45fff38c4fcb80e83fd5effc31443f438b3fc1e290",
+  "candidate_file": "_gaf12\\results\\diagnostics\\pure_random_ga_final_20261011\\FINAL_RANDOM_GA_CANDIDATE.json",
+  "candidate_sha256": "0d7b2b3d7da9faf1ebcc1f2b18a2d2f4a7f19f423a03f88713b67332508076ac",
+  "case_list_sha256": "53a982665211a9252b477fdcc0b9610bb090bfebff9a336e16808167563a6548",
+  "difference_tolerance_h": 1e-09,
+  "draws": 0,
+  "evaluator_manifest": "results/NHR_revision_20261202_final/QA/GA_Matched_Preflight.json",
+  "fixed_order": true,
+  "formal_root": "C:\\2025-2026 Fall\\CY PLAN C257H (CIV ENG C263H) - Human Mobility and Network Science\\Project\\LA_grid_reviewer_revision\\Formal_Experiment_20260923",
+  "formal_summaries_sha256": {
+    "PRIMARY_REALIZATION_STRATEGY_SUMMARY.parquet": "7f6d7bfd55883fb05b04088e65eea02da579c553064f40d992452cc92690cc4d",
+    "VULNERABILITY_PRIMARY_SUMMARY.parquet": "8212425edf96dc1ebc6f98d8f80d08e7a7e378ce72d814f86e80983548d4997c"
+  },
+  "gate": "G1_BASELINE_050",
+  "horizon_hr": 480.0,
+  "mapping": "M1_UTILITY_003",
+  "new_fixed_order_scores": 3000,
+  "optimizer_calls": 0,
+  "physical_bank_sha256": "fa40cc26567c22e7d8195e04949e2ef7dbc960a9751f4b9af3d687edf542cdcb",
+  "physical_cases": 1000,
+  "planning_cases": 64,
+  "planning_evaluation_overlap": 0,
+  "realization_id_order": "2pc50__evaluation_0000 to 0999",
+  "runtime": {
+    "architecture": "64bit",
+    "networkx": "3.3",
+    "numba": "0.60.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.3",
+    "scipy": "1.11.4"
+  },
+  "scenarios": {
+    "C114_D1": {
+      "Impact-first_replay": {
+        "cases": [
+          0,
+          125,
+          333,
+          500,
+          777,
+          999
+        ],
+        "max_error": 1.4210854715202004e-14
+      },
+      "crew_count": 114,
+      "crew_roster_sha256": "b6c7ec7c3e4dbf28f72de856f7fd26e17028efb5e854b5078317f061fbc39ca1",
+      "crew_scale": 2.0,
+      "kernel_max_err_h": 3.552713678800501e-14,
+      "result_sha256": "e3a79149241c986509f9319224bfb52b9d685e0ac088a10465ec236fc48e178a"
+    },
+    "C29_D1": {
+      "Impact-first_replay": {
+        "cases": [
+          0,
+          125,
+          333,
+          500,
+          777,
+          999
+        ],
+        "max_error": 2.1316282072803006e-14
+      },
+      "crew_count": 29,
+      "crew_roster_sha256": "7f50ceae87becca2ceca520f65f6baadec90da787274c091f8f5ab10fee94b10",
+      "crew_scale": 0.5,
+      "kernel_max_err_h": 4.973799150320701e-14,
+      "result_sha256": "0318b5d1b6616506a7b8ddb4f8392cde7042198438117d1906260b4485ba2b53"
+    },
+    "C57_D1": {
+      "GA-pure-random_replay": {
+        "cases": [
+          0,
+          125,
+          333,
+          500,
+          777,
+          999
+        ],
+        "max_error": 7.105427357601002e-15
+      },
+      "Impact-first_replay": {
+        "cases": [
+          0,
+          125,
+          333,
+          500,
+          777,
+          999
+        ],
+        "max_error": 2.1316282072803006e-14
+      },
+      "crew_count": 57,
+      "crew_roster_sha256": "af96c30ea378f28c29bdf37ec0b29076e8305462ee6ae5f5d5a16e39aecaa62c",
+      "crew_scale": 1.0
+    },
+    "C86_D1": {
+      "Impact-first_replay": {
+        "cases": [
+          0,
+          125,
+          333,
+          500,
+          777,
+          999
+        ],
+        "max_error": 1.4210854715202004e-14
+      },
+      "crew_count": 86,
+      "crew_roster_sha256": "0afd1ea6c254be33e450b284bb322bfcb8777e1db77026357f66fa2a1deedb58",
+      "crew_scale": 1.5,
+      "kernel_max_err_h": 3.552713678800501e-14,
+      "result_sha256": "d2abb219e3dfed3d78718e197a7ae695595cec173be85d0adaef9e04f0215bd3"
+    }
+  },
+  "sequence_sha256": "edc4ad19f61a6d89d83532c1c92f353243b5d9e7b475c1ad99873227bbfeb99a",
+  "summary_sha256": "f8169138fd0bfa4c2e01743bfbc5381b6ec709d4e8c064ba27132587a2a15862"
+}
