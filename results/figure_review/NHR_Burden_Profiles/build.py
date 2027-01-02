@@ -32,7 +32,7 @@ def read(path):
     return pd.read_csv(path, dtype={'tract_id': str}).set_index('tract_id', verify_integrity=True)
 
 
-def evidence():
+def evidence(*, with_shares=False):
     frozen = (Path('\\\\?\\' + str(ROOT)) / '_fd13/docs/data_research' /
               'stage7_fig7d_policy_robustness_and_final_integration_gate_20261013')
     raw = read(frozen / 'FROZEN_POLICY_TRACT_MEANS_2315.csv')
@@ -92,6 +92,14 @@ def evidence():
     assert profiles.index.tolist() == ['C1', 'C2', 'C3'] and profiles.n.tolist() == [429, 50, 100]
     np.testing.assert_allclose(profiles.u + profiles.added, profiles.total)
     print('3E and 4A/B:', np.round(key, 4), '\n4D:', coverage, '\n5D:\n', profiles)
+    if with_shares:
+        # Use the same region-wide thresholds as 4D before restricting to Q4.
+        high = pd.DataFrame({'Unconstrained': high_u, 'Additional': high_a, 'Total': high_t})
+        counts = high.loc[q4].groupby(t.community_id).sum().T
+        assert counts.columns.equals(profiles.index)
+        assert counts.sum(axis=1).tolist() == [k for _, _, k in coverage[:3]]
+        assert counts.le(profiles.n, axis=1).all().all()
+        return coverage, profiles, counts
     return coverage, profiles
 
 
@@ -214,12 +222,16 @@ def figure4(page, coverage):
     v.place()
 
 
-def figure5(page, profiles, outlined):
-    v = Layer(page)
+def outline_key(v, outlined):
     key = f'Q4 tracts in the top 25% by total deficit (n={outlined})'
     start = 43.5 - (7 + pdfmetrics.stringWidth(key, 'Regular', 8.15)/MM)/2
     v.line(start, 234.5, start+5.4, 234.5, INK, .85)
     v.text(start+7, 234.5, key, 8.15, align='left', width=74)
+
+
+def figure5(page, profiles, outlined):
+    v = Layer(page)
+    outline_key(v, outlined)
     v.text(90, 152.2, 'D  Recovery by community type in Q4',
            9.4, True, align='left', width=81)
     light = '#86bcc9'
