@@ -1,0 +1,6 @@
+*.py text eol=lf
+crew_comparison.csv -filter -merge -text diff
+seed_scores.csv -filter -merge -text diff
+design.json -filter -merge -text diff
+selected.json -filter -merge -text diff
+validation.json -filter -merge -text diff

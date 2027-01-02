@@ -1,0 +1,48 @@
+{
+  "case_list_sha256": "53a982665211a9252b477fdcc0b9610bb090bfebff9a336e16808167563a6548",
+  "cases": {
+    "C114_D1": {
+      "crew_count": 114,
+      "crew_roster_sha256": "b6c7ec7c3e4dbf28f72de856f7fd26e17028efb5e854b5078317f061fbc39ca1",
+      "crew_scale": 2.0,
+      "max_check_error_hr": 4.263256414560601e-14,
+      "planning_replay_error_hr": 9.450218385609332e-13
+    },
+    "C29_D1": {
+      "crew_count": 29,
+      "crew_roster_sha256": "7f50ceae87becca2ceca520f65f6baadec90da787274c091f8f5ab10fee94b10",
+      "crew_scale": 0.5,
+      "max_check_error_hr": 4.263256414560601e-14,
+      "planning_replay_error_hr": 1.6555645743210334e-12
+    },
+    "C57_D1": {
+      "crew_count": 57,
+      "crew_roster_sha256": "af96c30ea378f28c29bdf37ec0b29076e8305462ee6ae5f5d5a16e39aecaa62c",
+      "crew_scale": 1.0,
+      "max_check_error_hr": 4.2632564145606005e-14
+    },
+    "C86_D1": {
+      "crew_count": 86,
+      "crew_roster_sha256": "0afd1ea6c254be33e450b284bb322bfcb8777e1db77026357f66fa2a1deedb58",
+      "crew_scale": 1.5,
+      "max_check_error_hr": 3.552713678800501e-14,
+      "planning_replay_error_hr": 9.841016890277388e-13
+    }
+  },
+  "evaluation_horizon_hr": 480.0,
+  "evaluator_sha256": "0392de96ea2a12c04a7f04487aa89ccc419e307601ae6c858fb060edb7a7f2e3",
+  "fixed_reference_sha256": "edc4ad19f61a6d89d83532c1c92f353243b5d9e7b475c1ad99873227bbfeb99a",
+  "new_damage_draws": 0,
+  "new_orders": 3,
+  "physical_cases": 1000,
+  "planning_evaluation_overlap": 0,
+  "planning_horizon_hr": 2855.2540131100995,
+  "selection_sha256": "44714ed0b986552ae02047c8bbdd38eb99507ed05776a13c96bb8809cf1e8631",
+  "sha256": {
+    "C114_D1_matched.csv": "e0630d0961c204011d31352ef6d647e2292383e62b3988709f9b6629387dfe83",
+    "C29_D1_matched.csv": "bb39f84e44ab1a8929c037d19fd4843136d27bd4b3a8f4d67f651ef43c12cc98",
+    "C86_D1_matched.csv": "35370785da4db3285876ca0283eed5e6a3d058308a3f293b7ac272453ef07ee9",
+    "crew_comparison.csv": "c3e4f6fb6483c6ebf9001c7a968343f3e1126d37f7083592145bdefafea5e050",
+    "seed_scores.csv": "3daba3ddeb608b8929fc124d83b75024fc2c29124dd918e603f0fb3ae3c7d556"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "budget": 100000,
+  "cases": {
+    "C114_D1": {
+      "crew_count": 114,
+      "fixed_planning_hr": 31.73987312348736,
+      "impact_planning_hr": 31.708570668673,
+      "impact_replay_error_hr": 1.1439738045737613e-12,
+      "nominal": 2.0,
+      "roster_sha256": "b6c7ec7c3e4dbf28f72de856f7fd26e17028efb5e854b5078317f061fbc39ca1"
+    },
+    "C29_D1": {
+      "crew_count": 29,
+      "fixed_planning_hr": 50.46241775739067,
+      "impact_planning_hr": 44.94334838616221,
+      "impact_replay_error_hr": 2.8563817977556027e-12,
+      "nominal": 0.5,
+      "roster_sha256": "7f50ceae87becca2ceca520f65f6baadec90da787274c091f8f5ab10fee94b10"
+    },
+    "C57_D1": {
+      "crew_count": 57,
+      "fixed_planning_hr": 32.99552241352315,
+      "impact_planning_hr": 33.57830255999923,
+      "impact_replay_error_hr": 2.8776980798284058e-12,
+      "nominal": 1.0,
+      "roster_sha256": "af96c30ea378f28c29bdf37ec0b29076e8305462ee6ae5f5d5a16e39aecaa62c"
+    },
+    "C86_D1": {
+      "crew_count": 86,
+      "fixed_planning_hr": 31.729987405022694,
+      "impact_planning_hr": 31.738902043278223,
+      "impact_replay_error_hr": 1.1510792319313623e-12,
+      "nominal": 1.5,
+      "roster_sha256": "0afd1ea6c254be33e450b284bb322bfcb8777e1db77026357f66fa2a1deedb58"
+    }
+  },
+  "code_sha256": "051f1b25d70e11676beae2c1b0a997d3666cc677c923db9aae228749a93f1a29",
+  "horizon": 2855.2540131100995,
+  "normalized_CRLF": [
+    "Formal_Experiment_20260923/Stage 4 Output_expanded/FULL_RULE_SEQUENCES.json",
+    "src/la_grid/revision/r1_ga_exact_kernel.py",
+    "src/la_grid/revision/r1_ga_revision.py",
+    "src/la_grid/revision/r1_realization_scheduling.py",
+    "src/la_grid/revision/r1_source_gate.py",
+    "config/parent_frozen_design/FINAL_EXPERIMENT_MATRIX.json"
+  ],
+  "planning_samples": 64,
+  "protocol_sha256": "4a0dc9d0c7ec260b81f136c6fd3310d6f1eb30b8e2a130dcf02798091ee8bd6e",
+  "reference": "C57_D1 retained as originally selected, not searched again",
+  "reference_sequence_sha256": "edc4ad19f61a6d89d83532c1c92f353243b5d9e7b475c1ad99873227bbfeb99a",
+  "seeds": [
+    2026103100,
+    2026103101,
+    2026103102,
+    2026103103,
+    2026103104,
+    2026103105,
+    2026103106,
+    2026103107,
+    2026103108,
+    2026103109,
+    2026103110,
+    2026103111,
+    2026103112,
+    2026103113,
+    2026103114,
+    2026103115,
+    2026103116,
+    2026103117,
+    2026103118,
+    2026103119
+  ],
+  "selection": "Within each roster, lowest mean loss over the original 64 planning cases; within 1e-9 h choose lowest seed. No use of validation data."
+}
